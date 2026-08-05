@@ -2,133 +2,167 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>For My Baby Hnin ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>4 Years 7 Months Anniversary ❤️</title>
 
 <style>
-
-body{
-margin:0;
-padding:0;
-font-family:Arial;
-text-align:center;
-background:linear-gradient(135deg,#ff758c,#ff7eb3);
-height:100vh;
-color:white;
-display:flex;
-justify-content:center;
-align-items:center;
-flex-direction:column;
-overflow:hidden;
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(#ffb6c1, #ff69b4);
+    font-family: Arial, sans-serif;
 }
 
-h1{
-font-size:40px;
-animation:fade 3s infinite alternate;
+.container {
+    background: rgba(255,255,255,0.9);
+    width: 85%;
+    max-width: 400px;
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
 }
 
-@keyframes fade{
-from{opacity:0.5;}
-to{opacity:1;}
+.heart {
+    font-size: 90px;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-.card{
-background:white;
-color:#333;
-padding:30px;
-border-radius:20px;
-width:350px;
-box-shadow:0 10px 30px rgba(0,0,0,0.3);
+.heart:hover {
+    transform: scale(1.1);
 }
 
-button{
-background:#ff4d6d;
-border:none;
-padding:12px 25px;
-font-size:18px;
-color:white;
-border-radius:10px;
-cursor:pointer;
-margin-top:15px;
+
+/* Heart explode animation */
+.explode {
+    animation: explode 0.6s forwards;
 }
 
-button:hover{
-background:#e63956;
+@keyframes explode {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.8);
+    }
+
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
 }
 
-#message{
-margin-top:20px;
-font-size:18px;
+
+.message {
+    display: none;
+    color: #d63384;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-top: 20px;
 }
 
-.heart{
-position:absolute;
-color:white;
-font-size:20px;
-animation:float 6s linear infinite;
+
+.small-heart {
+    position: fixed;
+    font-size: 25px;
+    animation: fall 2s linear forwards;
 }
 
-@keyframes float{
-0%{
-transform:translateY(100vh);
-opacity:1;
-}
-100%{
-transform:translateY(-10vh);
-opacity:0;
-}
+
+@keyframes fall {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(300px);
+        opacity: 0;
+    }
 }
 
 </style>
+
 </head>
 
 <body>
 
-<h1>❤️ For Koko's Baby ❤️</h1>
+<div class="container">
 
-<div class="card">
+    <div class="heart" id="heart" onclick="showLove()">
+        ❤️
+    </div>
 
-<p>Hello My Love 💌</p>
-<p>Click the button below</p>
+    <h2>Love My Baby ❤️</h2>
 
-<button onclick="showMessage()">Open My Heart</button>
 
-<p id="message"></p>
+    <div class="message" id="message">
+
+        Happy 4 years and 7 months anniversary, my baby ❤️<br><br>
+
+        Thank you for always understanding and loving me.
+        Even though we can't always be together,
+        our love is always precious to me.<br><br>
+
+        I promise I will always love you,
+        stay loyal to you, and try my best
+        so we can be together someday.<br><br>
+
+        Let's keep loving each other until we grow old.
+        I love you so much my baby 😘❤️
+
+    </div>
 
 </div>
 
-<audio autoplay loop>
-<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
-</audio>
 
 <script>
 
-function showMessage(){
-document.getElementById("message").innerHTML =
-"Happy 4 years and 7 months anniversary, my baby ♥️
-As we grow older, I still can’t believe how long we have been together. I don’t even know whether time has passed so fast or so slowly, my love. Even though we haven’t been able to spend much time together physically throughout these years, the time we have shared is truly precious because we have stayed faithful and loved each other sincerely.
-Thank you for always understanding me and loving me even when we can’t always be together. I love you more and more every day. I promise I will never betray your love, and I will keep loving you with all my heart.
-I will keep trying my best to make the day when we can finally be together a reality. Until then, please continue to understand and support me. I will do my best with everything I need to do while always trying to get closer to you.
-I only love you, my baby. If I have ever made mistakes or hurt you, I’m truly sorry. Let’s keep loving each other and stay together until we grow old.
-Lots of kisses for you 😘😘♥️♥️
-I love you forever, my baby.";
+function showLove(){
+
+    let heart = document.getElementById("heart");
+
+    heart.classList.add("explode");
+
+
+    setTimeout(function(){
+
+        document.getElementById("message").style.display = "block";
+
+    },600);
+
+
+    // Falling hearts effect
+    for(let i=0; i<15; i++){
+
+        let h = document.createElement("div");
+
+        h.className = "small-heart";
+        h.innerHTML = "❤️";
+
+        h.style.left = Math.random()*100 + "vw";
+        h.style.top = "20px";
+
+        document.body.appendChild(h);
+
+
+        setTimeout(function(){
+            h.remove();
+        },2000);
+
+    }
+
 }
-
-function createHeart(){
-const heart=document.createElement("div");
-heart.classList.add("heart");
-heart.innerHTML="❤️";
-heart.style.left=Math.random()*100+"vw";
-heart.style.animationDuration=(Math.random()*3+3)+"s";
-document.body.appendChild(heart);
-
-setTimeout(()=>{
-heart.remove();
-},6000);
-}
-
-setInterval(createHeart,300);
 
 </script>
+
 
 </body>
 </html>
